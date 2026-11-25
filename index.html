@@ -1,37 +1,9 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<style>
-  body {
-    margin: 0;
-    padding: 40px;
-    background: radial-gradient(circle at top, #10264d 0%, #050b18 45%, #000000 100%);
-    color: white;
-    font-family: Arial, "Yu Gothic", sans-serif;
-    min-height: 100vh;
-  }
-
-  h1 {
-    color: #ffffff;
-    font-size: 48px;
-    text-shadow:
-      0 0 10px #00aaff,
-      0 0 20px #0077ff,
-      0 0 35px #0044ff;
-  }
-
-  h2 {
-    color: #8edcff;
-  }
-
-  p {
-    font-size: 18px;
-    line-height: 1.8;
-  }
-</style>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
   <title>カンフーアストロファイター | Official Website</title>
 </head>
 
@@ -54,11 +26,11 @@
 </p>
 
   
-<div style="margin: 30px 0;">
+<div class="hero-media">
   <img
     src="スクリーンショット 2026-10-22 102835.png"
     alt="カンフーアストロファイターのゲーム画面"
-    style="width: 100%; max-width: 1000px; height: auto; border-radius: 10px;"
+    class="hero-image"
   >
 </div>
   
@@ -86,26 +58,26 @@
 <h2>SCREENSHOTS</h2>
 <p>カンフーアストロファイターのキャラクターたちを紹介！</p>
 
-<div style="display: flex; flex-wrap: wrap; gap: 20px;">
+<div class="screenshot-grid">
 
-  <div style="flex: 1 1 280px;">
+  <div class="screenshot-card">
     <img src="スクリーンショット 2026-10-22 102428.png"
          alt="マリネちゃんのどや顔"
-         style="width: 100%; border-radius: 10px;">
+         class="screenshot-image">
     <p>マリネちゃんのどや顔！</p>
   </div>
 
-  <div style="flex: 1 1 280px;">
+  <div class="screenshot-card">
     <img src="スクリーンショット 2026-10-22 103210.png"
          alt="パルちゃんのパンチ"
-         style="width: 100%; border-radius: 10px;">
+         class="screenshot-image">
     <p>パルちゃんのパンチ！</p>
   </div>
 
-  <div style="flex: 1 1 280px;">
+  <div class="screenshot-card">
     <img src="スクリーンショット 2026-10-22 104008.png"
          alt="変形メカのミサイル"
-         style="width: 100%; border-radius: 10px;">
+         class="screenshot-image">
     <p>変形メカのミサイル攻撃！</p>
   </div>
 
@@ -113,23 +85,13 @@
 <h2>CHARACTERS</h2>
 <p>個性豊かなファイターたちを紹介！</p>
 
-<div style="display: flex; flex-wrap: wrap; gap: 20px;">  
-<div style="
-  width: 280px;
-  max-width: 100%;
-  padding: 20px;
-  margin: 20px 0;
-  background: #102040;
-  border: 2px solid #00aaff;
-  border-radius: 15px;
-  box-shadow: 0 0 15px #0055aa;
-  box-sizing: border-box;
-">
+<div class="character-grid">
+<div class="character-card">
 
   <img
     src="1_Yuka Tripo GPT image 2.5 線濃い2.png"
     alt="ユカ"
-    style="width: 100%; height: auto; border-radius: 10px;"
+    class="character-image"
   >
 
   <h2>ユカ（Yuka）</h2>
@@ -139,22 +101,12 @@
   </p>
 
 </div>
-<div style="
-  width: 280px;
-  max-width: 100%;
-  box-sizing: border-box;
-  padding: 20px;
-  margin: 20px 0;
-  background: #102040;
-  border: 2px solid #00aaff;
-  border-radius: 15px;
-  box-shadow: 0 0 15px #0055aa;
-">
+<div class="character-card">
 
   <img
     src="2_Yuri.jpg"
     alt="ユリ"
-    style="width: 100%; height: auto; border-radius: 10px;"
+    class="character-image"
   >
 
   <h2>ユリ（Yuri）</h2>
@@ -165,22 +117,12 @@
   </p>
 
 </div>  
-  <div style="
-  width: 280px;
-max-width: 100%;
-box-sizing: border-box;
-  padding: 20px;
-  margin: 20px 0;
-  background: #102040;
-  border: 2px solid #00aaff;
-  border-radius: 15px;
-  box-shadow: 0 0 15px #0055aa;
-">
+  <div class="character-card">
 
   <img
     src="3_Marine.jpg"
     alt="マリネ"
-    style="width: 100%; border-radius: 10px;"
+    class="character-image"
   >
 
   <h2>マリネ（Marine）</h2>
@@ -190,22 +132,12 @@ box-sizing: border-box;
   </p>
 
 </div>
-<div style="
-  width: 280px;
-  max-width: 100%;
-  box-sizing: border-box;
-  padding: 20px;
-  margin: 20px 0;
-  background: #102040;
-  border: 2px solid #00aaff;
-  border-radius: 15px;
-  box-shadow: 0 0 15px #0055aa;
-">
+<div class="character-card">
 
   <img
     src="4_Teradon.png"
     alt="テラドン"
-    style="width: 100%; height: auto; border-radius: 10px;"
+    class="character-image"
   >
 
   <h2>テラドン（Teradon）</h2>
@@ -216,22 +148,12 @@ box-sizing: border-box;
 </p>
 
 </div>
-<div style="
-  width: 280px;
-  max-width: 100%;
-  box-sizing: border-box;
-  padding: 20px;
-  margin: 20px 0;
-  background: #102040;
-  border: 2px solid #00aaff;
-  border-radius: 15px;
-  box-shadow: 0 0 15px #0055aa;
-">
+<div class="character-card">
 
   <img
     src="5_Falhas.png"
     alt="ファルハス"
-    style="width: 100%; height: auto; border-radius: 10px;"
+    class="character-image"
   >
 
   <h2>ファルハス（Falhas）</h2>
@@ -242,22 +164,12 @@ box-sizing: border-box;
   </p>
 
 </div>  
-<div style="
-  width: 280px;
-max-width: 100%;
-box-sizing: border-box;
-  padding: 20px;
-  margin: 20px 0;
-  background: #102040;
-  border: 2px solid #00aaff;
-  border-radius: 15px;
-  box-shadow: 0 0 15px #0055aa;
-">
+<div class="character-card">
 
   <img
     src="6_Pal_Blue.png"
     alt="パル"
-    style="width: 100%; border-radius: 10px;"
+    class="character-image"
   >
 
   <h2>パルブルー（Pal Blue）</h2>
@@ -267,22 +179,12 @@ box-sizing: border-box;
   </p>
 
 </div>
-<div style="
-  width: 280px;
-  max-width: 100%;
-  box-sizing: border-box;
-  padding: 20px;
-  margin: 20px 0;
-  background: #102040;
-  border: 2px solid #00aaff;
-  border-radius: 15px;
-  box-shadow: 0 0 15px #0055aa;
-">
+<div class="character-card">
 
   <img
     src="7_Pal_Pink.png"
     alt="パルピンク"
-    style="width: 100%; height: auto; border-radius: 10px;"
+    class="character-image"
   >
 
   <h2>パルピンク（Pal Pink）</h2>
@@ -293,22 +195,12 @@ box-sizing: border-box;
   </p>
 
 </div>
-<div style="
-  width: 280px;
-  max-width: 100%;
-  box-sizing: border-box;
-  padding: 20px;
-  margin: 20px 0;
-  background: #102040;
-  border: 2px solid #00aaff;
-  border-radius: 15px;
-  box-shadow: 0 0 15px #0055aa;
-">
+<div class="character-card">
 
   <img
     src="8_Hypag_Blue.png"
     alt="ハイパグブルー"
-    style="width: 100%; height: auto; border-radius: 10px;"
+    class="character-image"
   >
 
   <h2>ハイパグブルー（Hypag Blue）</h2>
@@ -319,22 +211,12 @@ box-sizing: border-box;
   </p>
 
 </div>
-<div style="
-  width: 280px;
-  max-width: 100%;
-  box-sizing: border-box;
-  padding: 20px;
-  margin: 20px 0;
-  background: #102040;
-  border: 2px solid #00aaff;
-  border-radius: 15px;
-  box-shadow: 0 0 15px #0055aa;
-">
+<div class="character-card">
 
   <img
     src="9_Hypag_Pink.png"
     alt="ハイパグピンク"
-    style="width: 100%; height: auto; border-radius: 10px;"
+    class="character-image"
   >
 
   <h2>ハイパグピンク（Hypag Pink）</h2>
@@ -345,22 +227,12 @@ box-sizing: border-box;
   </p>
 
 </div>
-<div style="
-  width: 280px;
-  max-width: 100%;
-  box-sizing: border-box;
-  padding: 20px;
-  margin: 20px 0;
-  background: #102040;
-  border: 2px solid #00aaff;
-  border-radius: 15px;
-  box-shadow: 0 0 15px #0055aa;
-">
+<div class="character-card">
 
   <img
     src="10_Terry_Hawk.png"
     alt="テリーホーク"
-    style="width: 100%; height: auto; border-radius: 10px;"
+    class="character-image"
   >
 
   <h2>テリーホーク（Terry Hawk）</h2>
@@ -371,22 +243,12 @@ box-sizing: border-box;
   </p>
 
 </div>
-<div style="
-  width: 280px;
-  max-width: 100%;
-  box-sizing: border-box;
-  padding: 20px;
-  margin: 20px 0;
-  background: #102040;
-  border: 2px solid #00aaff;
-  border-radius: 15px;
-  box-shadow: 0 0 15px #0055aa;
-">
+<div class="character-card">
 
   <img
     src="11_Giu.png"
     alt="ギウ"
-    style="width: 100%; height: auto; border-radius: 10px;"
+    class="character-image"
   >
 
   <h2>ギウ（Giu）</h2>
@@ -397,22 +259,12 @@ box-sizing: border-box;
   </p>
 
 </div>
-<div style="
-  width: 280px;
-  max-width: 100%;
-  box-sizing: border-box;
-  padding: 20px;
-  margin: 20px 0;
-  background: #102040;
-  border: 2px solid #00aaff;
-  border-radius: 15px;
-  box-shadow: 0 0 15px #0055aa;
-">
+<div class="character-card">
 
   <img
     src="12_Master_Han.png"
     alt="謎のファイターのシルエット"
-    style="width: 100%; height: auto; border-radius: 10px;"
+    class="character-image"
   >
 
   <h2>？？？（SECRET FIGHTER）</h2>
@@ -423,22 +275,12 @@ box-sizing: border-box;
   </p>
 
 </div>
-<div style="
-  width: 280px;
-  max-width: 100%;
-  box-sizing: border-box;
-  padding: 20px;
-  margin: 20px 0;
-  background: #102040;
-  border: 2px solid #00aaff;
-  border-radius: 15px;
-  box-shadow: 0 0 15px #0055aa;
-">
+<div class="character-card">
 
   <img
     src="13_Robo_Red.png"
     alt="ロボレッド"
-    style="width: 100%; height: auto; border-radius: 10px;"
+    class="character-image"
   >
 
   <h2>ロボレッド（Robo Red）</h2>

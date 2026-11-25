@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="カンフーアストロファイターのゲーム紹介とSteam購入案内。">
+  <link rel="stylesheet" href="styles.css">
+  <title>DOWNLOAD &amp; PURCHASE | カンフーアストロファイター</title>
+  <style>
+    .purchase-section {
+      width: min(100%, 1120px);
+      margin: 0 auto 48px;
+    }
+
+    .purchase-section > h2 {
+      margin-bottom: 8px;
+      color: #8edcff;
+      text-shadow: 0 0 14px rgb(0 170 255 / 42%);
+    }
+
+    .section-lead {
+      margin-top: 0;
+      color: #c3d8f2;
+    }
+
+    .intro-panel,
+    .purchase-panel {
+      padding: clamp(20px, 4vw, 34px);
+      border: 1px solid rgb(0 170 255 / 55%);
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgb(16 32 64 / 88%), rgb(3 10 25 / 94%));
+      box-shadow: 0 0 22px rgb(0 119 255 / 22%), inset 0 0 28px rgb(0 85 170 / 11%);
+    }
+
+    .game-title-jp {
+      margin: 0 0 4px;
+      color: #b4edff;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: 700;
+      text-shadow: 0 0 14px rgb(0 170 255 / 40%);
+    }
+
+    .game-title-en {
+      margin: 0 0 22px;
+      color: #70d8ff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+
+    .intro-copy {
+      margin: 0;
+      color: #f5f9ff;
+      font-size: clamp(1rem, 2vw, 1.18rem);
+    }
+
+    .intro-copy + .intro-copy {
+      margin-top: 10px;
+    }
+
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .screenshot-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid rgb(0 170 255 / 58%);
+      border-radius: 15px;
+      background: linear-gradient(155deg, rgb(16 32 64 / 98%), rgb(5 14 32 / 98%));
+      box-shadow: 0 0 14px rgb(0 119 255 / 21%);
+    }
+
+    .screenshot-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .screenshot-card figcaption {
+      padding: 12px 14px;
+      color: #d4e5f8;
+      font-size: 0.92rem;
+    }
+
+    .purchase-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr);
+      align-items: center;
+      gap: 28px;
+      border-color: #28baff;
+      box-shadow: 0 0 26px rgb(0 119 255 / 30%), inset 0 0 32px rgb(0 85 170 / 14%);
+    }
+
+    .purchase-details {
+      display: grid;
+      gap: 0;
+      margin: 0;
+    }
+
+    .purchase-details div {
+      display: grid;
+      grid-template-columns: minmax(110px, 0.65fr) minmax(0, 1fr);
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgb(142 220 255 / 18%);
+    }
+
+    .purchase-details dt {
+      color: #70d8ff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .purchase-details dd {
+      margin: 0;
+      color: #f5f9ff;
+      overflow-wrap: anywhere;
+    }
+
+    .store-action {
+      display: grid;
+      justify-items: center;
+      gap: 12px;
+      padding: 24px 18px;
+      border: 1px solid rgb(0 170 255 / 48%);
+      border-radius: 16px;
+      background: rgb(3 10 25 / 68%);
+      text-align: center;
+    }
+
+    .price-label {
+      margin: 0;
+      color: #9eb7d2;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+
+    .price {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(2.5rem, 7vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1;
+      text-shadow: 0 0 12px #00aaff, 0 0 26px rgb(0 119 255 / 65%);
+    }
+
+    .price small {
+      margin-left: 4px;
+      color: #a9eaff;
+      font-size: 0.45em;
+    }
+
+    .store-button {
+      display: grid;
+      width: 100%;
+      min-height: 66px;
+      place-content: center;
+      gap: 3px;
+      padding: 12px 18px;
+      border: 1px solid #70d8ff;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #087ec4, #0750a0);
+      color: #fff;
+      text-decoration: none;
+      box-shadow: 0 0 18px rgb(0 119 255 / 48%);
+      text-align: center;
+    }
+
+    .store-button strong {
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+    }
+
+    .store-button span {
+      font-size: 0.9rem;
+    }
+
+    .store-unavailable {
+      width: 100%;
+      padding: 15px 14px;
+      border: 1px solid rgb(142 220 255 / 38%);
+      border-radius: 12px;
+      background: rgb(16 32 64 / 85%);
+      color: #bdeeff;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .availability-note {
+      margin: 0;
+      color: #9eb7d2;
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .feature-card {
+      padding: 18px;
+      border: 1px solid rgb(0 170 255 / 52%);
+      border-radius: 14px;
+      background: linear-gradient(155deg, rgb(16 32 64 / 96%), rgb(5 14 32 / 98%));
+      box-shadow: 0 0 13px rgb(0 119 255 / 19%);
+    }
+
+    .feature-card h3 {
+      margin: 0 0 7px;
+      color: #e4f8ff;
+      font-size: 1.02rem;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: #d4e5f8;
+      font-size: 0.94rem;
+    }
+
+    .page-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .page-link {
+      display: inline-block;
+      padding: 11px 15px;
+      border: 1px solid rgb(0 170 255 / 58%);
+      border-radius: 999px;
+      color: #a9eaff;
+      text-decoration: none;
+      box-shadow: 0 0 12px rgb(0 119 255 / 18%);
+    }
+
+    .page-link:hover,
+    .page-link:focus-visible {
+      background: #10264d;
+      color: #fff;
+      outline: 2px solid #8edcff;
+      outline-offset: 3px;
+    }
+
+    .publisher-panel {
+      padding: 22px;
+      border: 1px solid rgb(0 170 255 / 45%);
+      border-radius: 15px;
+      background: rgb(16 32 64 / 72%);
+      color: #d4e5f8;
+      text-align: center;
+    }
+
+    .publisher-panel strong {
+      display: block;
+      margin-bottom: 7px;
+      color: #b4edff;
+      font-size: 1.12rem;
+    }
+
+    .publisher-panel p {
+      margin: 0;
+      color: #9eb7d2;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 700px) {
+      .purchase-section {
+        margin-bottom: 36px;
+      }
+
+      .purchase-panel {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .store-action {
+        width: 100%;
+      }
+
+      .page-links {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .page-link {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="page-header">
+    <a class="back-link" href="index.html">← トップページへ戻る</a>
+    <p class="eyebrow">KUNG-FU ASTRO FIGHTER</p>
+    <h1>DOWNLOAD &amp; PURCHASE</h1>
+    <p class="eyebrow">GET THE GAME</p>
+    <p class="page-lead">宇宙を舞台にしたファイターたちの大混戦をチェックして、ゲームの購入情報をご覧ください。</p>
+  </header>
+
+  <main>
+    <section class="purchase-section" aria-labelledby="intro-heading">
+      <h2 id="intro-heading" class="section-heading">GAME INTRODUCTION</h2>
+      <div class="intro-panel">
+        <p class="game-title-jp">カンフーアストロファイター</p>
+        <p class="game-title-en">KUNG-FU ASTRO FIGHTER</p>
+        <p class="intro-copy">手軽に短時間でできるアーケードライクな面白カッコかわいい大混戦！</p>
+        <p class="intro-copy">3Dアリーナ型対戦格闘ゲーム！</p>
+        <p class="intro-copy">個性豊かなファイターたちが、宇宙を舞台に大激突！</p>
+      </div>
+    </section>
+
+    <section class="purchase-section" aria-labelledby="screenshot-heading">
+      <h2 id="screenshot-heading" class="section-heading">GAME SCREENSHOT</h2>
+      <p class="section-lead">ゲームの雰囲気を既存のスクリーンショットでご紹介します。</p>
+      <div class="screenshot-grid">
+        <figure class="screenshot-card">
+          <img src="スクリーンショット 2026-10-22 102835.png" alt="カンフーアストロファイターのゲーム画面" loading="lazy">
+          <figcaption>ゲームプレイ画面</figcaption>
+        </figure>
+        <figure class="screenshot-card">
+          <img src="スクリーンショット 2026-10-22 102428.png" alt="マリネのゲーム内スクリーンショット" loading="lazy">
+          <figcaption>マリネのファイターアクション</figcaption>
+        </figure>
+        <figure class="screenshot-card">
+          <img src="スクリーンショット 2026-10-22 103210.png" alt="パルのパンチのゲーム内スクリーンショット" loading="lazy">
+          <figcaption>パルのパンチ</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="purchase-section" aria-labelledby="purchase-heading">
+      <h2 id="purchase-heading" class="section-heading">PURCHASE INFORMATION</h2>
+      <div class="purchase-panel">
+        <dl class="purchase-details">
+          <div><dt>GAME TITLE</dt><dd>カンフーアストロファイター</dd></div>
+          <div><dt>PLATFORM</dt><dd>Steam</dd></div>
+          <div><dt>DEVELOPER</dt><dd>LLC Digital Palette</dd></div>
+          <div><dt>PUBLISHER</dt><dd>LLC Digital Palette</dd></div>
+        </dl>
+        <div class="store-action">
+          <p class="price-label">PRICE</p>
+          <p class="price">250<small>円</small></p>
+          <div class="store-unavailable" role="status" aria-label="Steamストア公開準備中">STEAM STORE<br>Steamストア公開準備中</div>
+          <p class="availability-note">ストアページの公開情報を確認でき次第、購入リンクを掲載します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="purchase-section" aria-labelledby="features-heading">
+      <h2 id="features-heading" class="section-heading">GAME FEATURES</h2>
+      <div class="features-grid">
+        <article class="feature-card"><h3>3Dアリーナバトル</h3><p>自由にフィールドを駆け回る3Dアリーナ型対戦格闘ゲーム。</p></article>
+        <article class="feature-card"><h3>最大4人で対戦</h3><p>1Pから4Pまで参加でき、CPUとの対戦にも対応。</p></article>
+        <article class="feature-card"><h3>SURVIVAL MODE</h3><p>次々と登場する相手と戦い、勝ち抜くモード。</p></article>
+        <article class="feature-card"><h3>TOURNAMENT MODE</h3><p>トーナメント形式で勝ち進み、優勝を目指すモード。</p></article>
+        <article class="feature-card"><h3>全13ステージ</h3><p>草原から近未来都市、宇宙へと広がる戦いの舞台。</p></article>
+        <article class="feature-card"><h3>個性豊かなファイター</h3><p>それぞれの個性を持つファイターたちが大混戦を繰り広げる。</p></article>
+      </div>
+      <nav class="page-links" aria-label="ゲーム情報ページ">
+        <a class="page-link" href="game.html">GAME SYSTEMを見る →</a>
+        <a class="page-link" href="characters.html">CHARACTERSを見る →</a>
+      </nav>
+    </section>
+
+    <section class="purchase-section" aria-labelledby="publisher-heading">
+      <h2 id="publisher-heading" class="section-heading">DEVELOPER &amp; PUBLISHER</h2>
+      <div class="publisher-panel">
+        <strong>LLC Digital Palette</strong>
+        <p>© LLC Digital Palette</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <a class="back-link" href="index.html">← トップページへ戻る</a>
+    <p>© LLC Digital Palette</p>
+  </footer>
+</body>
+</html>

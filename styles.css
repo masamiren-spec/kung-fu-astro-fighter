@@ -1,0 +1,252 @@
+:root {
+  color-scheme: dark;
+  font-family: Arial, "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  color: #f5f9ff;
+  background: #050b18;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: clamp(20px, 5vw, 56px);
+  background: radial-gradient(circle at top, #10264d 0%, #050b18 45%, #000 100%);
+  color: #f5f9ff;
+}
+
+body > h1,
+body > h2,
+body > p,
+body > div {
+  width: min(100%, 1120px);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+h1 {
+  color: #fff;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.15;
+  text-shadow: 0 0 10px #00aaff, 0 0 20px #0077ff, 0 0 35px #0044ff;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  color: #8edcff;
+}
+
+p {
+  font-size: 1.125rem;
+  line-height: 1.8;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.hero-image {
+  width: 100%;
+  max-width: 1000px;
+  border-radius: 10px;
+}
+
+.hero-media {
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+.screenshot-grid,
+.character-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  align-items: start;
+  gap: 20px;
+}
+
+.screenshot-card,
+.character-card {
+  min-width: 0;
+}
+
+.page-header,
+.character-section,
+.page-footer {
+  width: min(100%, 1120px);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.page-header {
+  margin-bottom: 44px;
+}
+
+.page-header h1 {
+  margin: 10px 0;
+}
+
+.eyebrow,
+.character-kicker {
+  color: #64d8ff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.page-lead {
+  margin-top: 10px;
+  color: #c3d8f2;
+}
+
+.back-link {
+  display: inline-block;
+  padding: 10px 14px;
+  border: 1px solid #00aaff;
+  border-radius: 999px;
+  color: #a9eaff;
+  text-decoration: none;
+  box-shadow: 0 0 12px rgb(0 119 255 / 25%);
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+  background: #10264d;
+  color: #fff;
+  outline: 2px solid #8edcff;
+  outline-offset: 3px;
+}
+
+.section-heading {
+  margin-bottom: 10px;
+  letter-spacing: 0.12em;
+}
+
+.character-card {
+  overflow: hidden;
+  border-color: rgb(0 170 255 / 85%);
+  background: linear-gradient(155deg, rgb(16 32 64 / 98%), rgb(5 14 32 / 98%));
+  box-shadow: 0 0 12px rgb(0 119 255 / 32%), inset 0 0 20px rgb(0 85 170 / 12%);
+}
+
+.character-content h2 {
+  margin: 16px 0 8px;
+  color: #e4f8ff;
+  font-size: 1.35rem;
+  text-shadow: 0 0 12px rgb(0 170 255 / 55%);
+}
+
+.character-content h2 span {
+  display: inline-block;
+  color: #8edcff;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+.character-description {
+  margin: 0;
+  color: #f5f9ff;
+}
+
+.character-details {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0 0;
+}
+
+.character-details div {
+  padding-top: 10px;
+  border-top: 1px solid rgb(142 220 255 / 22%);
+}
+
+.character-details dt {
+  color: #70d8ff;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.character-details dd {
+  margin: 4px 0 0;
+  color: #d4e5f8;
+  line-height: 1.65;
+}
+
+.character-kicker {
+  margin: 0;
+}
+
+.character-card-secret {
+  border-color: #61d6ff;
+  box-shadow: 0 0 18px rgb(0 170 255 / 48%), inset 0 0 24px rgb(0 85 170 / 20%);
+}
+
+.page-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid rgb(142 220 255 / 20%);
+}
+
+.page-footer p {
+  color: #91a9c5;
+  font-size: 0.85rem;
+}
+
+.screenshot-image {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.character-card {
+  padding: 20px;
+  margin: 20px 0;
+  border: 2px solid #00aaff;
+  border-radius: 15px;
+  background: #102040;
+  box-shadow: 0 0 15px #0055aa;
+}
+
+.character-image {
+  width: 100%;
+  border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 20px 16px;
+  }
+
+  p {
+    font-size: 1rem;
+  }
+
+  .character-grid,
+  .screenshot-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .character-card {
+    margin: 8px 0;
+  }
+
+  .page-header {
+    margin-bottom: 32px;
+  }
+
+  .page-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 32px;
+  }
+}

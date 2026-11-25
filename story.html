@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="草原から近未来都市、宇宙へ。カンフーアストロファイター全13ステージの世界と物語。">
+  <link rel="stylesheet" href="styles.css">
+  <title>STORY | カンフーアストロファイター</title>
+  <style>
+    .story-section {
+      width: min(100%, 1120px);
+      margin: 0 auto 52px;
+    }
+
+    .story-section > h2 {
+      margin-bottom: 8px;
+    }
+
+    .story-lead {
+      color: #eaf7ff;
+      font-size: clamp(1.12rem, 2.5vw, 1.4rem);
+    }
+
+    .story-copy {
+      color: #c3d8f2;
+    }
+
+    .story-hero {
+      overflow: hidden;
+      border: 1px solid rgb(0 170 255 / 55%);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgb(16 32 64 / 94%), rgb(3 10 25 / 96%));
+      box-shadow: 0 0 22px rgb(0 119 255 / 23%), inset 0 0 28px rgb(0 85 170 / 12%);
+    }
+
+    .story-hero img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+    }
+
+    .story-hero figcaption {
+      padding: 12px 16px;
+      color: #a9c4df;
+      font-size: 0.88rem;
+    }
+
+    .area-section {
+      padding: clamp(18px, 4vw, 30px);
+      border: 1px solid rgb(0 170 255 / 45%);
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgb(16 32 64 / 78%), rgb(3 10 25 / 88%));
+      box-shadow: 0 0 20px rgb(0 119 255 / 18%), inset 0 0 28px rgb(0 85 170 / 10%);
+    }
+
+    .area-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .area-heading h2 {
+      margin: 0;
+      color: #8edcff;
+      text-shadow: 0 0 14px rgb(0 170 255 / 48%);
+    }
+
+    .stage-range {
+      flex: 0 0 auto;
+      color: #70d8ff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .stage-card {
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid rgb(0 170 255 / 52%);
+      border-radius: 14px;
+      background: linear-gradient(155deg, rgb(16 32 64 / 96%), rgb(5 14 32 / 98%));
+      box-shadow: 0 0 13px rgb(0 119 255 / 19%);
+    }
+
+    .stage-number {
+      margin: 0 0 6px;
+      color: #64d8ff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+    }
+
+    .stage-card h3 {
+      margin: 0 0 9px;
+      color: #e4f8ff;
+      font-size: 1.08rem;
+    }
+
+    .stage-card p {
+      margin: 0;
+      color: #d4e5f8;
+      font-size: 0.98rem;
+    }
+
+    .stage-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 12px;
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .stage-list li {
+      padding: 14px 16px;
+      border-left: 3px solid #00aaff;
+      border-radius: 0 10px 10px 0;
+      background: rgb(16 32 64 / 72%);
+      color: #d4e5f8;
+      line-height: 1.65;
+    }
+
+    .stage-list strong {
+      display: block;
+      margin-bottom: 3px;
+      color: #8edcff;
+    }
+
+    .final-boss-card {
+      padding: clamp(20px, 4vw, 32px);
+      border: 1px solid #28baff;
+      border-radius: 18px;
+      background: radial-gradient(circle at top right, rgb(0 119 255 / 20%), transparent 48%), linear-gradient(145deg, #102040, #050b18);
+      box-shadow: 0 0 24px rgb(0 119 255 / 30%), inset 0 0 30px rgb(0 85 170 / 13%);
+    }
+
+    .final-boss-card h3 {
+      margin: 0 0 12px;
+      color: #b4edff;
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      text-shadow: 0 0 15px rgb(0 170 255 / 55%);
+    }
+
+    .final-boss-card p {
+      color: #e4edf8;
+    }
+
+    .dragon-heads {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .dragon-head {
+      padding: 16px 12px;
+      border: 1px solid rgb(0 170 255 / 48%);
+      border-radius: 12px;
+      background: rgb(5 14 32 / 76%);
+      color: #d8edff;
+      text-align: center;
+    }
+
+    .dragon-head strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #70d8ff;
+    }
+
+    .story-note {
+      padding: 16px 18px;
+      border-left: 3px solid #64d8ff;
+      background: rgb(16 32 64 / 70%);
+      color: #d4e5f8;
+    }
+
+    .ending-card {
+      padding: clamp(20px, 4vw, 30px);
+      border: 1px solid rgb(0 170 255 / 58%);
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgb(16 32 64 / 96%), rgb(5 14 32 / 98%));
+      box-shadow: 0 0 18px rgb(0 119 255 / 21%);
+    }
+
+    .ending-card p {
+      margin: 0;
+      color: #e4edf8;
+    }
+
+    .ending-card p + p {
+      margin-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .story-section {
+        margin-bottom: 38px;
+      }
+
+      .area-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .stage-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dragon-heads {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="page-header">
+    <a class="back-link" href="index.html">← トップページへ戻る</a>
+    <p class="eyebrow">KUNG-FU ASTRO FIGHTER</p>
+    <h1>STORY</h1>
+    <p class="eyebrow">THE BATTLE ACROSS THE UNIVERSE</p>
+    <p class="page-lead">草原から近未来都市、そして宇宙へ。<br>13のステージを駆け抜け、最後に待ち受ける究極の敵に挑め！</p>
+  </header>
+
+  <main>
+    <section class="story-section" aria-labelledby="opening-heading">
+      <h2 id="opening-heading" class="section-heading">A UNIVERSE OF FIGHTERS</h2>
+      <p class="story-lead">宇宙を舞台に、個性豊かなファイターたちが激突する！</p>
+      <p class="story-copy">草原、山、川を舞台にした自然豊かなフィールドから始まり、近未来都市を経て、やがて壮大な宇宙空間へと戦いの舞台が広がっていく。ファイターたちは拳、必殺技、気弾などを駆使して、全13ステージの戦いを繰り広げる。</p>
+      <p class="story-copy">そして最後に待ち受けるのは、恐るべき最終ボス「トリプルドラゴン」。</p>
+      <figure class="story-hero">
+        <img src="スクリーンショット 2026-10-22 102835.png" alt="カンフーアストロファイターのゲーム画面" loading="lazy">
+        <figcaption>ゲーム画面 — 既存のスクリーンショット</figcaption>
+      </figure>
+    </section>
+
+    <section class="story-section area-section" aria-labelledby="grassland-heading">
+      <div class="area-heading">
+        <h2 id="grassland-heading">GRASSLAND AREA</h2>
+        <span class="stage-range">STAGE 1–6</span>
+      </div>
+      <p class="story-copy">最初の6ステージは、草原・山・川など、緑豊かな大地と山々、川が広がる自然のエリア。広大な自然の中でファイターたちが戦う。STAGE 1では、山の上に配置された2つの五重塔が自然の景観と東洋的な建築を結びつける。</p>
+      <div class="stage-grid">
+        <article class="stage-card">
+          <p class="stage-number">STAGE 01</p>
+          <h3>五重塔を望む山の頂</h3>
+          <p>山の上に2つの五重塔が立つ、自然の景観と東洋的な建築が融合した印象的なステージ。</p>
+        </article>
+        <article class="stage-card">
+          <p class="stage-number">STAGE 02–06</p>
+          <h3>草原・山・川のフィールド</h3>
+          <p>緑豊かな大地、山々、川など、広大な自然を舞台に戦いが続く。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="story-section area-section" aria-labelledby="city-heading">
+      <div class="area-heading">
+        <h2 id="city-heading">FUTURE CITY AREA</h2>
+        <span class="stage-range">STAGE 7–9</span>
+      </div>
+      <p class="story-copy">草原エリアを抜けると、高層ビルが立ち並ぶ近未来都市へ。華やかな地上の景観の下には、すべての都市ステージに地下道が広がり、地上と地下の2つの戦闘空間がファイターたちを待ち受ける。</p>
+      <ul class="stage-list">
+        <li><strong>大型スクリーン</strong>ゲームタイトル「カンフーアストロファイター」と、パルブルー、パルピンク、ハイパグブルー、ハイパグピンクの姿が映し出される。</li>
+        <li><strong>地上と地下道</strong>すべての都市ステージに地下道があり、地下道の中でファイター同士が戦うこともある。</li>
+        <li><strong>STAGE 9 — MIDORI STATION</strong>都市エリア最後のステージには「MIDORI STATION」の駅がある。</li>
+      </ul>
+    </section>
+
+    <section class="story-section area-section" aria-labelledby="space-heading">
+      <div class="area-heading">
+        <h2 id="space-heading">SPACE AREA</h2>
+        <span class="stage-range">STAGE 10–13</span>
+      </div>
+      <p class="story-copy">都市エリアの3ステージを終えると、戦いの舞台は宇宙へ。浮遊する闘技場、巨大な宇宙施設、宇宙戦艦群を越え、最後の決戦へと進む。</p>
+      <div class="stage-grid">
+        <article class="stage-card">
+          <p class="stage-number">STAGE 10</p>
+          <h3>FLOATING ARENA</h3>
+          <p>宇宙空間に浮かぶ壮大な闘技場。背景に3つの五重塔が配置された、東洋的な景観と宇宙が融合する幻想的なステージ。</p>
+        </article>
+        <article class="stage-card">
+          <p class="stage-number">STAGE 11</p>
+          <h3>SPACE STATION DETONEXAL</h3>
+          <p>宇宙ステーション「デトネキサル」。巨大な宇宙施設を背景に戦う。</p>
+        </article>
+        <article class="stage-card">
+          <p class="stage-number">STAGE 12</p>
+          <h3>BATTLESHIP FLEET</h3>
+          <p>多数の宇宙戦艦が登場する、戦艦群を舞台にした壮大な宇宙ステージ。</p>
+        </article>
+        <article class="stage-card">
+          <p class="stage-number">STAGE 13</p>
+          <h3>FINAL BATTLE</h3>
+          <p>STAGE 10と同じく、3つの五重塔を背景にした浮遊闘技場。奥にはトリプルドラゴンが待ち受ける。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="story-section" aria-labelledby="dragon-heading">
+      <h2 id="dragon-heading" class="section-heading">FINAL BATTLE: TRIPLE DRAGON</h2>
+      <div class="final-boss-card">
+        <h3>3つの頭を持つ、恐るべき巨大メカ</h3>
+        <p>最終ステージの浮遊闘技場の奥で待ち受けるトリプルドラゴン。3つの頭はそれぞれ異なる攻撃能力を持ち、戦闘中はけたたましい鳴き声を上げ続ける。</p>
+        <div class="dragon-heads" aria-label="トリプルドラゴンの3つの頭の攻撃">
+          <div class="dragon-head"><strong>左の頭</strong>口から炎を吐く</div>
+          <div class="dragon-head"><strong>中央の頭</strong>口から気弾を放つ</div>
+          <div class="dragon-head"><strong>右の頭</strong>口から氷の息を吐く</div>
+        </div>
+        <p class="story-note">3つの頭それぞれが弱点。頭を3つとも破壊すると、トリプルドラゴンは大爆発を起こして黒化する。全13ステージの戦いを締めくくる、最終決戦のクライマックス。</p>
+      </div>
+    </section>
+
+    <section class="story-section" aria-labelledby="master-heading">
+      <h2 id="master-heading" class="section-heading">A SECRET FIGHTER</h2>
+      <article class="ending-card">
+        <p>マスターハンはユカ、ユリ、マリネにカンフーを教えた師匠。ゲーム中ではシークレットファイターとして登場し、その正体が明らかになる。</p>
+        <p>その登場は、ファイターたちの物語に隠された秘密のひとつ。</p>
+      </article>
+    </section>
+
+    <section class="story-section" aria-labelledby="ending-heading">
+      <h2 id="ending-heading" class="section-heading">ENDING</h2>
+      <div class="ending-card">
+        <p>最終ステージの試合が終了し、トリプルドラゴンが撃破されるとエンドロールが流れる。</p>
+        <p>草原から未来都市、そして宇宙へと駆け抜けた13ステージの戦いが幕を閉じ、ゲームの1周が終了する。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <a class="back-link" href="index.html">← トップページへ戻る</a>
+    <p>© LLC Digital Palette</p>
+  </footer>
+</body>
+</html>

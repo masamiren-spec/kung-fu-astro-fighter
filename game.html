@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="カンフーアストロファイターのバトルシステムとゲームモードを紹介。">
+  <link rel="stylesheet" href="styles.css">
+  <title>GAME SYSTEM | カンフーアストロファイター</title>
+  <style>
+    .game-section {
+      width: min(100%, 1120px);
+      margin: 0 auto 48px;
+    }
+
+    .game-section > h2 {
+      margin-bottom: 8px;
+      color: #8edcff;
+      text-shadow: 0 0 14px rgb(0 170 255 / 42%);
+    }
+
+    .section-lead {
+      margin-top: 0;
+      color: #c3d8f2;
+    }
+
+    .feature-grid,
+    .mode-grid,
+    .battle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .system-card {
+      min-width: 0;
+      padding: 20px;
+      border: 1px solid rgb(0 170 255 / 58%);
+      border-radius: 15px;
+      background: linear-gradient(155deg, rgb(16 32 64 / 98%), rgb(5 14 32 / 98%));
+      box-shadow: 0 0 14px rgb(0 119 255 / 21%), inset 0 0 18px rgb(0 85 170 / 9%);
+    }
+
+    .system-card h3 {
+      margin: 0 0 9px;
+      color: #e4f8ff;
+      font-size: 1.12rem;
+    }
+
+    .system-card p {
+      margin: 0;
+      color: #d4e5f8;
+      font-size: 0.98rem;
+    }
+
+    .card-kicker {
+      margin: 0 0 7px !important;
+      color: #64d8ff !important;
+      font-size: 0.78rem !important;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    .player-panel,
+    .select-panel {
+      padding: clamp(20px, 4vw, 30px);
+      border: 1px solid rgb(0 170 255 / 48%);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgb(16 32 64 / 84%), rgb(3 10 25 / 92%));
+      box-shadow: 0 0 20px rgb(0 119 255 / 20%), inset 0 0 28px rgb(0 85 170 / 10%);
+    }
+
+    .player-count {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .player-count li {
+      min-width: 58px;
+      padding: 9px 14px;
+      border: 1px solid rgb(0 170 255 / 62%);
+      border-radius: 999px;
+      background: #102040;
+      color: #a9eaff;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 0 12px rgb(0 119 255 / 19%);
+    }
+
+    .mode-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mode-card::after {
+      position: absolute;
+      right: -28px;
+      bottom: -42px;
+      width: 120px;
+      height: 120px;
+      border: 1px solid rgb(0 170 255 / 22%);
+      border-radius: 50%;
+      box-shadow: 0 0 24px rgb(0 119 255 / 20%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .select-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .select-content h2 {
+      margin-top: 0;
+    }
+
+    .select-slots {
+      display: grid;
+      grid-template-columns: repeat(2, 78px);
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid rgb(0 170 255 / 40%);
+      border-radius: 14px;
+      background: rgb(3 10 25 / 65%);
+      box-shadow: inset 0 0 18px rgb(0 85 170 / 12%);
+    }
+
+    .select-slots span {
+      display: grid;
+      min-height: 58px;
+      place-items: center;
+      border: 1px solid rgb(100 216 255 / 45%);
+      border-radius: 9px;
+      color: #70d8ff;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .character-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: #9be7ff;
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+    }
+
+    .character-link:hover,
+    .character-link:focus-visible {
+      color: #fff;
+      text-shadow: 0 0 12px #00aaff;
+    }
+
+    @media (max-width: 600px) {
+      .game-section {
+        margin-bottom: 34px;
+      }
+
+      .feature-grid,
+      .mode-grid,
+      .battle-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .select-content {
+        grid-template-columns: 1fr;
+      }
+
+      .select-slots {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="page-header">
+    <a class="back-link" href="index.html">← トップページへ戻る</a>
+    <p class="eyebrow">KUNG-FU ASTRO FIGHTER</p>
+    <h1>GAME SYSTEM</h1>
+    <p class="eyebrow">BATTLE SYSTEM &amp; GAME MODES</p>
+    <p class="page-lead">自由なフィールドで繰り広げる、ファイターたちの大混戦。</p>
+  </header>
+
+  <main>
+    <section class="game-section" aria-labelledby="features-heading">
+      <h2 id="features-heading" class="section-heading">GAME FEATURES</h2>
+      <p class="section-lead">拳、必殺技、気弾を駆使して戦う3Dアリーナ型対戦格闘ゲーム。</p>
+      <div class="feature-grid">
+        <article class="system-card">
+          <p class="card-kicker">3D ARENA</p>
+          <h3>3Dアリーナ型対戦格闘</h3>
+          <p>立体的なフィールドを舞台に、個性豊かなファイターたちが激突する。</p>
+        </article>
+        <article class="system-card">
+          <p class="card-kicker">FREE MOVEMENT</p>
+          <h3>フィールドを駆け回る</h3>
+          <p>アリーナ内を自由に駆け回りながら、相手とのバトルを繰り広げる。</p>
+        </article>
+        <article class="system-card">
+          <p class="card-kicker">BATTLE ACTION</p>
+          <h3>多彩な攻撃</h3>
+          <p>パンチなどの格闘攻撃、必殺技、気弾攻撃を使って戦う。</p>
+        </article>
+        <article class="system-card">
+          <p class="card-kicker">FIGHTERS</p>
+          <h3>個性豊かなファイター</h3>
+          <p>さまざまな個性を持つファイターたちによる、にぎやかな大混戦。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="game-section player-panel" aria-labelledby="player-heading">
+      <h2 id="player-heading" class="section-heading">PLAYER BATTLE</h2>
+      <p class="section-lead">1Pから4Pまで参加でき、CPUを含めた対戦形式にも対応。</p>
+      <ul class="player-count" aria-label="対応プレイヤー人数">
+        <li>1P</li><li>2P</li><li>3P</li><li>4P</li>
+      </ul>
+      <div class="battle-grid">
+        <article class="system-card"><h3>CPUとの対戦</h3><p>プレイヤーがCPUを相手に対戦できる。</p></article>
+        <article class="system-card"><h3>プレイヤー同士の対戦</h3><p>複数のプレイヤーが参加して対戦できる。</p></article>
+        <article class="system-card"><h3>プレイヤーとCPUの対戦</h3><p>プレイヤーとCPUを組み合わせた対戦ができる。</p></article>
+      </div>
+    </section>
+
+    <section class="game-section" aria-labelledby="modes-heading">
+      <h2 id="modes-heading" class="section-heading">GAME MODES</h2>
+      <div class="mode-grid">
+        <article class="system-card mode-card">
+          <p class="card-kicker">MODE 01</p>
+          <h3>SURVIVAL MODE <span>（勝ち抜き）</span></h3>
+          <p>次々と登場する相手と戦い、勝ち抜いていくモード。</p>
+        </article>
+        <article class="system-card mode-card">
+          <p class="card-kicker">MODE 02</p>
+          <h3>TOURNAMENT MODE <span>（トーナメント）</span></h3>
+          <p>トーナメント形式で対戦し、勝ち進んで優勝を目指すモード。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="game-section select-panel" aria-labelledby="select-heading">
+      <div class="select-content">
+        <div>
+          <p class="eyebrow">UP TO 4 PLAYERS</p>
+          <h2 id="select-heading" class="section-heading">CHARACTER SELECT</h2>
+          <p class="section-lead">12人のキャラクター選択画面から、各プレイヤーが使用するファイターを選択。CPU参加の設定にも対応。</p>
+          <a class="character-link" href="characters.html">キャラクター紹介を見る →</a>
+        </div>
+        <div class="select-slots" aria-label="最大4人分のキャラクター選択枠">
+          <span>PLAYER 1</span><span>PLAYER 2</span>
+          <span>PLAYER 3</span><span>PLAYER 4</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="game-section" aria-labelledby="action-heading">
+      <h2 id="action-heading" class="section-heading">BATTLE ACTION</h2>
+      <p class="section-lead">フィールド内を自由に移動し、ファイターごとの個性を活かして戦おう。</p>
+      <div class="feature-grid">
+        <article class="system-card"><p class="card-kicker">MOVE</p><h3>自由なフィールド移動</h3><p>アリーナのフィールド内を自由に移動して戦う。</p></article>
+        <article class="system-card"><p class="card-kicker">CLOSE RANGE</p><h3>近接攻撃</h3><p>パンチなどの格闘攻撃で相手に立ち向かう。</p></article>
+        <article class="system-card"><p class="card-kicker">SPECIAL</p><h3>必殺技</h3><p>ファイターたちの必殺技を駆使してバトルを繰り広げる。</p></article>
+        <article class="system-card"><p class="card-kicker">KI BLAST</p><h3>気弾攻撃</h3><p>気弾を使った遠距離攻撃で相手を狙う。</p></article>
+      </div>
+      <p class="section-lead">それぞれの個性を活かした戦い方で、アリーナの大混戦に挑もう。</p>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <a class="back-link" href="index.html">← トップページへ戻る</a>
+    <p>© LLC Digital Palette</p>
+  </footer>
+</body>
+</html>

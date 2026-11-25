@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="カンフーアストロファイターのキャラクター同士のつながりを紹介。">
+  <link rel="stylesheet" href="styles.css">
+  <title>RELATIONSHIPS | カンフーアストロファイター</title>
+  <style>
+    .relationship-section {
+      width: min(100%, 1120px);
+      margin: 0 auto 52px;
+    }
+
+    .relationship-section > h2 {
+      margin-bottom: 8px;
+    }
+
+    .relationship-intro {
+      color: #c3d8f2;
+    }
+
+    .relationship-map {
+      padding: clamp(18px, 4vw, 32px);
+      border: 1px solid rgb(0 170 255 / 45%);
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgb(16 32 64 / 82%), rgb(3 10 25 / 90%));
+      box-shadow: 0 0 22px rgb(0 119 255 / 20%), inset 0 0 28px rgb(0 85 170 / 12%);
+    }
+
+    .map-group + .map-group {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgb(142 220 255 / 20%);
+    }
+
+    .map-group-title {
+      margin: 0 0 18px;
+      color: #70d8ff;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .map-mentor-layout {
+      display: grid;
+      grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.5fr);
+      align-items: center;
+      gap: 28px;
+    }
+
+    .map-node {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      padding: 12px;
+      border: 1px solid rgb(0 170 255 / 60%);
+      border-radius: 14px;
+      background: #102040;
+      box-shadow: 0 0 14px rgb(0 119 255 / 20%);
+      color: #f5f9ff;
+      text-decoration: none;
+    }
+
+    .map-node img {
+      width: 64px;
+      height: 64px;
+      flex: 0 0 64px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .map-node strong,
+    .map-node span {
+      display: block;
+    }
+
+    .map-node span {
+      margin-top: 3px;
+      color: #9eb7d2;
+      font-size: 0.8rem;
+    }
+
+    .mentor-node {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .mentor-node img {
+      width: min(100%, 180px);
+      height: auto;
+      aspect-ratio: 1;
+      flex-basis: auto;
+      object-fit: cover;
+    }
+
+    .student-links {
+      display: grid;
+      gap: 12px;
+    }
+
+    .student-link {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .relation-arrow {
+      color: #64d8ff;
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-align: center;
+      text-shadow: 0 0 12px #0077ff;
+    }
+
+    .student-node {
+      min-height: 70px;
+    }
+
+    .sisters-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(120px, 0.72fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 14px;
+    }
+
+    .sisters-layout .map-node {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .sisters-layout .map-node img {
+      width: min(100%, 150px);
+      height: auto;
+      aspect-ratio: 1;
+      flex-basis: auto;
+      object-fit: cover;
+    }
+
+    .sisters-label {
+      padding: 12px 8px;
+      border: 1px solid rgb(100 216 255 / 45%);
+      border-radius: 999px;
+      color: #9be7ff;
+      font-size: 0.9rem;
+      text-align: center;
+      box-shadow: 0 0 15px rgb(0 119 255 / 20%);
+    }
+
+    .relation-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 20px;
+    }
+
+    .relation-card {
+      padding: 22px;
+      border: 1px solid rgb(0 170 255 / 65%);
+      border-radius: 16px;
+      background: linear-gradient(155deg, rgb(16 32 64 / 98%), rgb(5 14 32 / 98%));
+      box-shadow: 0 0 14px rgb(0 119 255 / 24%), inset 0 0 20px rgb(0 85 170 / 10%);
+    }
+
+    .relation-card h3 {
+      margin: 0 0 12px;
+      color: #8edcff;
+      font-size: 1.2rem;
+      text-shadow: 0 0 12px rgb(0 170 255 / 40%);
+    }
+
+    .relation-card p {
+      margin: 0;
+      color: #f5f9ff;
+      font-size: 1rem;
+    }
+
+    .pair-portraits {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .pair-portraits figure {
+      margin: 0;
+      color: #d4e5f8;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .pair-portraits img {
+      width: 100%;
+      aspect-ratio: 1;
+      margin-bottom: 8px;
+      border: 1px solid rgb(0 170 255 / 55%);
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 0 12px rgb(0 119 255 / 25%);
+    }
+
+    .trainee-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .trainee-list li {
+      padding: 6px 10px;
+      border: 1px solid rgb(0 170 255 / 45%);
+      border-radius: 999px;
+      color: #bdeeff;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 600px) {
+      .relationship-section {
+        margin-bottom: 38px;
+      }
+
+      .map-mentor-layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .mentor-node img {
+        width: min(58vw, 190px);
+      }
+
+      .sisters-layout {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .sisters-label {
+        justify-self: center;
+        min-width: min(100%, 190px);
+      }
+
+      .sisters-layout .map-node img {
+        width: min(52vw, 170px);
+      }
+
+      .student-link {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+
+      .student-node {
+        padding: 9px;
+      }
+
+      .student-node img {
+        width: 52px;
+        height: 52px;
+        flex-basis: 52px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="page-header">
+    <a class="back-link" href="index.html">← トップページへ戻る</a>
+    <p class="eyebrow">KUNG-FU ASTRO FIGHTER</p>
+    <h1>RELATIONSHIPS</h1>
+    <p class="eyebrow">CHARACTER CONNECTIONS</p>
+    <p class="page-lead">ファイターたちの絆、師弟関係、友情、そして秘密。</p>
+  </header>
+
+  <main>
+    <section class="relationship-section" aria-labelledby="map-heading">
+      <h2 id="map-heading" class="section-heading">CHARACTER CONNECTIONS</h2>
+      <p class="relationship-intro">明らかになっている師弟関係と姉妹的なつながりを相関図にしました。</p>
+
+      <div class="relationship-map">
+        <div class="map-group" aria-labelledby="mentor-map-heading">
+          <h3 class="map-group-title" id="mentor-map-heading">MASTER &amp; DISCIPLES</h3>
+          <div class="map-mentor-layout">
+            <a class="map-node mentor-node" href="characters.html#secret-fighter">
+              <img src="12_Master_Han.png" alt="シークレットファイターとして登場するマスターハン" loading="lazy">
+              <strong>マスターハン</strong>
+              <span>MASTER HAN<br>SECRET FIGHTER</span>
+            </a>
+            <div class="student-links" aria-label="マスターハンと弟子たちの関係">
+              <div class="student-link">
+                <span class="relation-arrow">→ <span>師匠と弟子</span> →</span>
+                <a class="map-node student-node" href="characters.html#yuka"><img src="1_Yuka Tripo GPT image 2.5 線濃い2.png" alt="ユカ" loading="lazy"><strong>ユカ<span lang="en">Yuka</span></strong></a>
+              </div>
+              <div class="student-link">
+                <span class="relation-arrow">→ <span>師匠と弟子</span> →</span>
+                <a class="map-node student-node" href="characters.html#yuri"><img src="2_Yuri.jpg" alt="ユリ" loading="lazy"><strong>ユリ<span lang="en">Yuri</span></strong></a>
+              </div>
+              <div class="student-link">
+                <span class="relation-arrow">→ <span>師匠と弟子</span> →</span>
+                <a class="map-node student-node" href="characters.html#marine"><img src="3_Marine.jpg" alt="マリネ" loading="lazy"><strong>マリネ<span lang="en">Marine</span></strong></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-group" aria-labelledby="sisters-map-heading">
+          <h3 class="map-group-title" id="sisters-map-heading">PAL BLUE &amp; PAL PINK</h3>
+          <div class="sisters-layout">
+            <a class="map-node" href="characters.html#pal-blue">
+              <img src="6_Pal_Blue.png" alt="水色系アーマーのパルブルー" loading="lazy">
+              <strong>パルブルー<span lang="en">Pal Blue</span></strong>
+            </a>
+            <div class="sisters-label">姉妹的な関係<br>↔</div>
+            <a class="map-node" href="characters.html#pal-pink">
+              <img src="7_Pal_Pink.png" alt="ピンク色のアーマーと赤いバラが特徴のパルピンク" loading="lazy">
+              <strong>パルピンク<span lang="en">Pal Pink</span></strong>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="relationship-section" aria-labelledby="master-heading">
+      <h2 id="master-heading" class="section-heading">MASTER HAN &amp; THE TRIPLETS</h2>
+      <article class="relation-card">
+        <h3>マスターハン ― ユカ、ユリ、マリネの師匠</h3>
+        <p>マスターハンは、三つ子のユカ、ユリ、マリネにカンフーの技術と戦いの心得を教えた師匠です。ゲーム中ではシークレットファイターとして登場します。</p>
+        <ul class="trainee-list" aria-label="マスターハンの弟子">
+          <li>ユカ（Yuka）</li>
+          <li>ユリ（Yuri）</li>
+          <li>マリネ（Marine）</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="relationship-section" aria-labelledby="pal-heading">
+      <h2 id="pal-heading" class="section-heading">PAL BLUE &amp; PAL PINK</h2>
+      <article class="relation-card">
+        <div class="pair-portraits">
+          <figure><img src="6_Pal_Blue.png" alt="水色系アーマーを身につけたパルブルー" loading="lazy">パルブルー</figure>
+          <figure><img src="7_Pal_Pink.png" alt="ピンク色のアーマーと赤いバラが特徴のパルピンク" loading="lazy">パルピンク</figure>
+        </div>
+        <h3>対照的な個性が並ぶ、姉妹のような2人</h3>
+        <p>パルブルーは水色系のアーマーを身につけ、パワフルなパンチで戦います。パルピンクはピンク色のアーマーと赤いバラが特徴。対照的な装いとそれぞれの魅力を持つ、姉妹的な関係のファイターです。</p>
+      </article>
+    </section>
+
+    <section class="relationship-section" aria-labelledby="fighters-heading">
+      <h2 id="fighters-heading" class="section-heading">FIGHTERS: FRIENDSHIP &amp; RIVALRY</h2>
+      <div class="relation-cards">
+        <article class="relation-card">
+          <h3>同じ宇宙を舞台に戦うファイターたち</h3>
+          <p>ユカ、ユリ、マリネをはじめ、個性豊かなファイターたちが同じ宇宙の中で戦います。友情、ライバル関係、共闘――それぞれの出会いや戦いが、ファイターたちのつながりを描きます。</p>
+        </article>
+        <article class="relation-card">
+          <h3>これから明かされるつながり</h3>
+          <p>具体的な関係が明らかになっている人物同士の絆を紹介しています。まだ決まっていない恋愛関係や血縁関係は設定せず、ファイターたちの物語が広がる余白を残しています。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <a class="back-link" href="index.html">← トップページへ戻る</a>
+    <p>© LLC Digital Palette</p>
+  </footer>
+</body>
+</html>
