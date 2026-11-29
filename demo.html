@@ -7,147 +7,18 @@
   <link rel="stylesheet" href="styles.css">
   <title>DEMO MOVIE | カンフーアストロファイター</title>
   <style>
-    .movie-section {
-      width: min(100%, 1120px);
-      margin: 0 auto 48px;
-    }
-
-    .movie-section > h2 {
-      margin-bottom: 8px;
-      color: #8edcff;
-      text-shadow: 0 0 14px rgb(0 170 255 / 42%);
-    }
-
-    .section-lead {
-      margin-top: 0;
-      color: #c3d8f2;
-    }
-
-    .movie-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
-      gap: 18px;
-      margin-top: 20px;
-    }
-
-    .movie-card {
-      min-width: 0;
-      overflow: hidden;
-      border: 1px solid rgb(0 170 255 / 58%);
-      border-radius: 16px;
-      background: linear-gradient(155deg, rgb(16 32 64 / 98%), rgb(5 14 32 / 98%));
-      box-shadow: 0 0 15px rgb(0 119 255 / 22%), inset 0 0 18px rgb(0 85 170 / 9%);
-    }
-
-    .movie-card-content {
-      padding: 18px 20px 20px;
-    }
-
-    .movie-card h3 {
-      margin: 0 0 8px;
-      color: #e4f8ff;
-      font-size: 1.12rem;
-    }
-
-    .movie-card p {
-      margin: 0;
-      color: #d4e5f8;
-      font-size: 0.98rem;
-    }
-
-    .movie-stage {
-      display: grid;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      place-items: center;
-      padding: 20px;
-      border-bottom: 1px solid rgb(0 170 255 / 38%);
-      background: radial-gradient(ellipse at center, rgb(0 119 255 / 20%), transparent 65%), linear-gradient(145deg, #0a1934, #030812);
-      color: #9be7ff;
-      text-align: center;
-    }
-
-    .movie-stage-inner {
-      display: grid;
-      justify-items: center;
-      gap: 10px;
-    }
-
-    .play-mark {
-      display: grid;
-      width: 62px;
-      height: 62px;
-      place-items: center;
-      padding-left: 4px;
-      border: 1px solid rgb(100 216 255 / 70%);
-      border-radius: 50%;
-      background: rgb(0 119 255 / 16%);
-      color: #b4edff;
-      font-size: 1.3rem;
-      box-shadow: 0 0 20px rgb(0 119 255 / 32%);
-    }
-
-    .movie-status {
-      color: #70d8ff;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-    }
-
-    .movie-hint {
-      color: #9eb7d2;
-      font-size: 0.82rem;
-    }
-
-    .main-player {
-      padding: clamp(16px, 3vw, 24px);
-      border: 1px solid #28baff;
-      border-radius: 20px;
-      background: linear-gradient(145deg, rgb(16 32 64 / 90%), rgb(3 10 25 / 96%));
-      box-shadow: 0 0 24px rgb(0 119 255 / 27%), inset 0 0 30px rgb(0 85 170 / 12%);
-    }
-
-    .main-player .movie-stage {
-      border: 1px solid rgb(0 170 255 / 42%);
-      border-radius: 14px;
-      aspect-ratio: 16 / 9;
-    }
-
-    .battle-points {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-      gap: 12px;
-      margin: 20px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .battle-points li {
-      padding: 14px 16px;
-      border-left: 3px solid #00aaff;
-      border-radius: 0 10px 10px 0;
-      background: rgb(16 32 64 / 76%);
-      color: #d4e5f8;
-      line-height: 1.65;
-    }
-
-    .battle-points strong {
-      display: block;
-      color: #8edcff;
-    }
-
-    @media (max-width: 600px) {
-      .movie-section {
-        margin-bottom: 34px;
-      }
-
-      .movie-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    .movie-section { width: min(100%, 1120px); margin: 0 auto 48px; }
+    .movie-section > h2 { margin-bottom: 8px; color: #8edcff; text-shadow: 0 0 14px rgb(0 170 255 / 42%); }
+    .section-lead { margin-top: 0; color: #c3d8f2; }
+    .movie-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 18px; margin-top: 20px; }
+    .movie-card { min-width: 0; overflow: hidden; border: 1px solid rgb(0 170 255 / 58%); border-radius: 16px; background: linear-gradient(155deg, rgb(16 32 64 / 98%), rgb(5 14 32 / 98%)); box-shadow: 0 0 15px rgb(0 119 255 / 22%), inset 0 0 18px rgb(0 85 170 / 9%); }
+    .movie-card video { display: block; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #030812; }
+    .movie-card-content { padding: 18px 20px 20px; }
+    .movie-card h3 { margin: 0; color: #e4f8ff; font-size: 1.12rem; overflow-wrap: anywhere; }
+    .movie-section:last-of-type { margin-bottom: 0; }
+    @media (max-width: 600px) { .movie-section { margin-bottom: 34px; } .movie-grid { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
-
 <body>
   <header class="page-header">
     <a class="back-link" href="index.html">← トップページへ戻る</a>
@@ -158,71 +29,65 @@
   </header>
 
   <main>
-    <section class="movie-section" aria-labelledby="gameplay-heading">
-      <h2 id="gameplay-heading" class="section-heading">GAMEPLAY DEMO</h2>
-      <p class="section-lead">CPU同士の4人対戦など、ゲームプレイ映像を掲載するメインプレイヤーです。</p>
-      <div class="main-player">
-        <!-- 動画を追加するときは、このプレースホルダーをYouTube iframeに置き換えてください。
-             埋め込みURL: https://www.youtube-nocookie.com/embed/確認済みの動画ID
-             iframeには title、loading="lazy"、allowfullscreen を設定してください。 -->
-        <div class="movie-stage" role="status" aria-label="ゲームプレイ動画は準備中です">
-          <div class="movie-stage-inner">
-            <span class="play-mark" aria-hidden="true">▶</span>
-            <strong>GAMEPLAY VIDEO</strong>
-            <span class="movie-status">動画準備中</span>
-            <span class="movie-hint">動画が登録されると、ここに再生画面が表示されます。</span>
-          </div>
-        </div>
+    <section class="movie-section" aria-labelledby="yuka-heading">
+      <h2 id="yuka-heading" class="section-heading">ユカのアクション</h2>
+      <div class="movie-grid">
+        <article class="movie-card">
+          <video controls playsinline preload="metadata" aria-label="ユカのアクション動画">
+            <source src="videos/Yuka_Action_FHD_0.9x.mp4" type="video/mp4">
+            お使いのブラウザはHTML5動画に対応していません。
+          </video>
+          <div class="movie-card-content"><h3>ユカのアクション</h3></div>
+        </article>
       </div>
     </section>
 
-    <section class="movie-section" aria-labelledby="action-heading">
-      <h2 id="action-heading" class="section-heading">CHARACTER ACTION</h2>
-      <p class="section-lead">ファイターたちの個性あふれるアクションを紹介。</p>
+    <section class="movie-section" aria-labelledby="teradon-heading">
+      <h2 id="teradon-heading" class="section-heading">テラドンの変形デモ</h2>
       <div class="movie-grid">
         <article class="movie-card">
-          <!-- 動画追加時はmovie-stageを確認済みYouTube動画のレスポンシブiframeに置換 -->
-          <div class="movie-stage" role="status" aria-label="ユカのアクション動画は準備中です"><div class="movie-stage-inner"><span class="play-mark" aria-hidden="true">▶</span><span class="movie-status">動画準備中</span></div></div>
-          <div class="movie-card-content"><h3>ユカのアクション</h3><p>ユカの格闘アクション映像を掲載予定。</p></div>
+          <video controls playsinline preload="metadata" aria-label="テラドンの変形デモ動画">
+            <source src="videos/Teradon_Transform_FHD_0.9x_small.mp4" type="video/mp4">
+            お使いのブラウザはHTML5動画に対応していません。
+          </video>
+          <div class="movie-card-content"><h3>テラドンの変形デモ</h3></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="movie-section" aria-labelledby="special-heading">
+      <h2 id="special-heading" class="section-heading">必殺技・気弾アクション</h2>
+      <p class="section-lead">コンボや気弾を使ったバトルアクション。</p>
+      <div class="movie-grid">
+        <article class="movie-card">
+          <video controls playsinline preload="metadata" aria-label="Running Attack Launch Combos Teleport">
+            <source src="videos/Running%20Attack_Launch%20Combos_Teleport.mp4" type="video/mp4">
+            お使いのブラウザはHTML5動画に対応していません。
+          </video>
+          <div class="movie-card-content"><h3>Running Attack_Launch Combos_Teleport</h3></div>
         </article>
         <article class="movie-card">
-          <!-- 動画追加時はmovie-stageを確認済みYouTube動画のレスポンシブiframeに置換 -->
-          <div class="movie-stage" role="status" aria-label="テラドンの変形デモ動画は準備中です"><div class="movie-stage-inner"><span class="play-mark" aria-hidden="true">▶</span><span class="movie-status">動画準備中</span></div></div>
-          <div class="movie-card-content"><h3>テラドンの変形デモ</h3><p>テラドンの3形態を使い分ける様子を紹介予定。</p></div>
-        </article>
-        <article class="movie-card">
-          <!-- 動画追加時はmovie-stageを確認済みYouTube動画のレスポンシブiframeに置換 -->
-          <div class="movie-stage" role="status" aria-label="必殺技と気弾攻撃の動画は準備中です"><div class="movie-stage-inner"><span class="play-mark" aria-hidden="true">▶</span><span class="movie-status">動画準備中</span></div></div>
-          <div class="movie-card-content"><h3>必殺技・気弾アクション</h3><p>必殺技や気弾攻撃など、バトルアクションを掲載予定。</p></div>
+          <video controls playsinline preload="metadata" aria-label="Guard Break KiBlast">
+            <source src="videos/Guard%20Break_KiBlast.mp4" type="video/mp4">
+            お使いのブラウザはHTML5動画に対応していません。
+          </video>
+          <div class="movie-card-content"><h3>Guard Break_KiBlast</h3></div>
         </article>
       </div>
     </section>
 
     <section class="movie-section" aria-labelledby="battle-heading">
-      <h2 id="battle-heading" class="section-heading">BATTLE DEMO</h2>
-      <p class="section-lead">多彩なファイターたちが入り乱れる対戦の様子を紹介。</p>
+      <h2 id="battle-heading" class="section-heading">CPU同士のバトル</h2>
+      <p class="section-lead">CPUファイター同士の対戦映像。</p>
       <div class="movie-grid">
         <article class="movie-card">
-          <!-- 動画追加時はmovie-stageを確認済みYouTube動画のレスポンシブiframeに置換 -->
-          <div class="movie-stage" role="status" aria-label="4人対戦動画は準備中です"><div class="movie-stage-inner"><span class="play-mark" aria-hidden="true">▶</span><span class="movie-status">動画準備中</span></div></div>
-          <div class="movie-card-content"><h3>4人対戦</h3><p>最大4人で繰り広げるアリーナバトルを紹介予定。</p></div>
-        </article>
-        <article class="movie-card">
-          <!-- 動画追加時はmovie-stageを確認済みYouTube動画のレスポンシブiframeに置換 -->
-          <div class="movie-stage" role="status" aria-label="CPU同士のバトル動画は準備中です"><div class="movie-stage-inner"><span class="play-mark" aria-hidden="true">▶</span><span class="movie-status">動画準備中</span></div></div>
-          <div class="movie-card-content"><h3>CPU同士のバトル</h3><p>CPUファイター同士の対戦を紹介予定。</p></div>
-        </article>
-        <article class="movie-card">
-          <!-- 動画追加時はmovie-stageを確認済みYouTube動画のレスポンシブiframeに置換 -->
-          <div class="movie-stage" role="status" aria-label="ファイター大混戦の動画は準備中です"><div class="movie-stage-inner"><span class="play-mark" aria-hidden="true">▶</span><span class="movie-status">動画準備中</span></div></div>
-          <div class="movie-card-content"><h3>ファイター大混戦</h3><p>個性豊かなファイターたちが入り乱れるバトルを紹介予定。</p></div>
+          <video controls playsinline preload="metadata" aria-label="CPU同士のバトル動画">
+            <source src="videos/BattleDemo_AudioTest.mp4" type="video/mp4">
+            お使いのブラウザはHTML5動画に対応していません。
+          </video>
+          <div class="movie-card-content"><h3>CPU同士のバトル</h3></div>
         </article>
       </div>
-      <ul class="battle-points">
-        <li><strong>4人対戦</strong>複数のファイターが参加するバトル。</li>
-        <li><strong>CPU同士</strong>CPUファイターによる対戦。</li>
-        <li><strong>大混戦</strong>多彩なファイターたちが戦うアリーナ。</li>
-      </ul>
     </section>
   </main>
 

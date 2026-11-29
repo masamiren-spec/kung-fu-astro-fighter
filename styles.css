@@ -63,6 +63,45 @@ img {
   margin-bottom: 30px;
 }
 
+.character-select-feature {
+  width: min(100%, 1120px);
+  min-width: 0;
+  margin: 32px auto;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid rgb(0 170 255 / 58%);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgb(16 32 64 / 96%), rgb(3 10 25 / 96%));
+  box-shadow: 0 0 20px rgb(0 119 255 / 22%), inset 0 0 24px rgb(0 85 170 / 10%);
+}
+
+.character-select-feature h2 {
+  margin: 0 0 10px;
+  color: #8edcff;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 14px rgb(0 170 255 / 42%);
+}
+
+.character-select-feature > p {
+  margin: 0 0 20px;
+  color: #e4edf8;
+}
+
+.character-select-frame {
+  margin: 0;
+  padding: clamp(8px, 2vw, 16px);
+  border: 1px solid rgb(0 170 255 / 42%);
+  border-radius: 14px;
+  background: #030812;
+}
+
+.character-select-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
 .screenshot-grid,
 .character-grid {
   display: grid;
