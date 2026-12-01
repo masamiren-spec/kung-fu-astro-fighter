@@ -194,6 +194,19 @@ img {
   color: #f5f9ff;
 }
 
+.character-tagline {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 5px 10px;
+  border: 1px solid rgb(100 216 255 / 50%);
+  border-radius: 999px;
+  background: rgb(0 170 255 / 10%);
+  color: #8edcff;
+  font-size: clamp(0.92rem, 2vw, 1.05rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
 .character-details {
   display: grid;
   gap: 10px;
@@ -219,6 +232,60 @@ img {
 
 .character-kicker {
   margin: 0;
+}
+
+.special-assets-section {
+  width: min(100%, 1120px);
+  margin: 0 auto 48px;
+}
+
+.special-assets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.special-asset-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgb(0 170 255 / 65%);
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgb(16 32 64 / 98%), rgb(5 14 32 / 98%));
+  box-shadow: 0 0 16px rgb(0 119 255 / 26%), inset 0 0 20px rgb(0 85 170 / 10%);
+}
+
+.special-asset-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.special-asset-content {
+  padding: 18px 20px 20px;
+}
+
+.special-asset-content h3 {
+  margin: 0 0 4px;
+  color: #e4f8ff;
+  font-size: clamp(1.08rem, 2vw, 1.3rem);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 12px rgb(0 170 255 / 42%);
+}
+
+.special-asset-content .asset-japanese-name {
+  margin: 0 0 10px;
+  color: #70d8ff;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.special-asset-content p:last-child {
+  margin: 0;
+  color: #d4e5f8;
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 .character-card-secret {
@@ -270,9 +337,14 @@ img {
   }
 
   .character-grid,
-  .screenshot-grid {
+  .screenshot-grid,
+  .special-assets-grid {
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+
+  .special-asset-content {
+    padding: 16px;
   }
 
   .character-card {
